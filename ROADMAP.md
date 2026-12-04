@@ -76,11 +76,11 @@ En desktop: hero a 2 columnas (texto | imagen), servicios en grilla de 4, máxim
 - [ ] Conectar a Vercel con preview deploys _(pendiente: requiere repo en GitHub)_
 
 ## Fase 1 — Sistema de diseño
-- [ ] Tokens en Tailwind / CSS variables: colores de marca, radios (`card: 28px`, `pill: 999px`), sombras suaves, escala tipográfica (títulos de 36–44 px en mobile)
-- [ ] Fuente vía `next/font`
-- [ ] Regla de lint o revisión: cero `uppercase` en el código
-- [ ] Componentes base: `Button` (variantes: primary amarillo, dark, ghost, icon-circle), `Chip`, `Card` (variantes: white, yellow, dark, tinted), `SectionHeading` (sentence case, opcional chip arriba), `WhatsAppButton`
-- [ ] Wrapper `Reveal` (Motion: fade + translateY al entrar en viewport, `once: true`, respeta reduced motion) y `Stagger` para listas
+- [x] Tokens en Tailwind / CSS variables: colores de marca, radios (`card: 28px`, `pill: 999px`), sombras suaves, escala tipográfica (títulos de 36–44 px en mobile)
+- [x] Fuente vía `next/font`
+- [x] Regla de lint o revisión: cero `uppercase` en el código
+- [x] Componentes base: `Button` (variantes: primary amarillo, dark, ghost, icon-circle), `Chip`, `Card` (variantes: white, yellow, dark, tinted), `SectionHeading` (sentence case, opcional chip arriba), `WhatsAppButton`
+- [x] Wrapper `Reveal` (Motion: fade + translateY al entrar en viewport, `once: true`, respeta reduced motion) y `Stagger` para listas
 
 ## Fase 2 — Secciones
 Cada una en `src/components/sections/`, leyendo de `site.ts`.
