@@ -1,3 +1,4 @@
+import { QuoteProvider } from "@/components/quote/quote-provider";
 import { Header } from "@/components/sections/header";
 import { Hero } from "@/components/sections/hero";
 import { Brands } from "@/components/sections/brands";
@@ -13,7 +14,7 @@ import { StickyWhatsAppBar } from "@/components/sections/sticky-whatsapp-bar";
 
 export default function Home() {
   return (
-    <>
+    <QuoteProvider>
       <Header />
       <main>
         <Hero />
@@ -28,6 +29,6 @@ export default function Home() {
       </main>
       <Footer />
       <StickyWhatsAppBar />
-    </>
+    </QuoteProvider>
   );
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { Chip } from "@/components/ui/chip";
-import { Button } from "@/components/ui/button";
+import { QuoteTrigger } from "@/components/quote/quote-trigger";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { site } from "@/config/site";
 
@@ -33,9 +33,9 @@ export function Hero() {
 
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <WhatsAppButton source="hero" size="lg" className="w-full justify-start sm:w-auto" />
-            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-              <a href="#servicios">{hero.secondaryCta}</a>
-            </Button>
+            <QuoteTrigger variant="outline" size="lg" className="w-full sm:w-auto">
+              {hero.secondaryCta}
+            </QuoteTrigger>
           </div>
         </div>
 
