@@ -66,14 +66,14 @@ En desktop: hero a 2 columnas (texto | imagen), servicios en grilla de 4, máxim
 ---
 
 ## Fase 0 — Setup
-- [ ] Resolver el tema iCloud (ver `CLAUDE.md` → "Ojo") antes de instalar dependencias
-- [ ] Crear proyecto Next.js (TS, App Router, Tailwind, ESLint, `src/`, alias `@/*`)
-- [ ] Inicializar shadcn/ui
-- [ ] Instalar `motion` y `lucide-react`
-- [ ] Mover assets: `assets/logo.png` → `public/brand/logo.png`; `assets/IMGS BANNERS/*` → `public/images/` renombrados (`cocina-rota.jpg`, `reparacion.jpg`). Mantener `assets/web-screenshot.png` solo como referencia (no se publica)
-- [ ] Crear `src/config/site.ts` con la estructura completa (ver "Datos" al final) y `TODO:` donde falte info
-- [ ] `.env.example` con `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_META_PIXEL_ID`, `NEXT_PUBLIC_SITE_URL`
-- [ ] Conectar a Vercel con preview deploys
+- [x] Resolver el tema iCloud (ver `CLAUDE.md` → "Ojo") antes de instalar dependencias
+- [x] Crear proyecto Next.js (TS, App Router, Tailwind, ESLint, `src/`, alias `@/*`)
+- [x] Inicializar shadcn/ui
+- [x] Instalar `motion` y `lucide-react`
+- [x] Mover assets: `assets/logo.png` → `public/brand/logo.png`; `assets/IMGS BANNERS/*` → `public/images/` renombrados (`cocina-rota.jpg`, `reparacion.jpg`). Mantener `assets/web-screenshot.png` solo como referencia (no se publica)
+- [x] Crear `src/config/site.ts` con la estructura completa (ver "Datos" al final) y `TODO:` donde falte info
+- [x] `.env.example` con `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_META_PIXEL_ID`, `NEXT_PUBLIC_SITE_URL`
+- [ ] Conectar a Vercel con preview deploys _(pendiente: requiere repo en GitHub)_
 
 ## Fase 1 — Sistema de diseño
 - [ ] Tokens en Tailwind / CSS variables: colores de marca, radios (`card: 28px`, `pill: 999px`), sombras suaves, escala tipográfica (títulos de 36–44 px en mobile)
