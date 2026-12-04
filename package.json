@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint && npm run check:text",
+    "check:text": "node scripts/check-no-uppercase.mjs",
+    "prebuild": "npm run check:text"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
