@@ -105,12 +105,12 @@ Bottom sheet (shadcn Drawer/Sheet) con 3–4 pasos de un toque cada uno, barra d
 4. N.º de platos → 2 / 3 / 4 / "No sé, les mando foto" (con ilustración simple)
 
 Al terminar:
-- [ ] Generar mensaje de WhatsApp pre-escrito, p. ej.:
+- [x] Generar mensaje de WhatsApp pre-escrito, p. ej.:
   `Hola JDR 👋 Quiero cotizar: Cambio de vidrio · Puente Alto · Vatti · 4 platos. Les mando una foto. (ref: JDR-XXXX)`
-- [ ] El código `ref` se genera en el cliente (corto, legible) y se guarda junto a los UTM en `localStorage`. En la fase 7 ese mismo código será el ID del lead en la base de datos
-- [ ] Abrir `https://wa.me/<numero>?text=<mensaje codificado>`
-- [ ] La foto **no** se sube en la web: en el teléfono es más fácil mandarla dentro del chat. El último paso lo dice claramente
-- [ ] Toda la lógica de envío pasa por una sola función `submitLead(data)` en `src/lib/leads.ts`. En esta fase solo arma el link; en la fase 7 además guarda en la base de datos. Así no hay que tocar la UI después
+- [x] El código `ref` se genera en el cliente (corto, legible) y se guarda junto a los UTM en `localStorage`. En la fase 7 ese mismo código será el ID del lead en la base de datos
+- [x] Abrir `https://wa.me/<numero>?text=<mensaje codificado>`
+- [x] La foto **no** se sube en la web: en el teléfono es más fácil mandarla dentro del chat. El último paso lo dice claramente
+- [x] Toda la lógica de envío pasa por una sola función `submitLead(data)` en `src/lib/leads.ts`. En esta fase solo arma el link; en la fase 7 además guarda en la base de datos. Así no hay que tocar la UI después
 
 Todos los CTA de WhatsApp de la página usan un helper común `buildWhatsAppUrl({ service?, comuna?, source })` para que cada botón tenga su mensaje y su origen identificable.
 
