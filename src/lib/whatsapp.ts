@@ -25,7 +25,9 @@ export function buildWhatsAppMessage({
   if (message) return message;
   const found = service ? site.services.find((s) => s.id === service) : undefined;
   const base: string = found?.waMessage ?? site.whatsapp.defaultMessage;
-  return comuna ? `${base} Estoy en ${comuna}.` : base;
+  if (!comuna) return base;
+  const sentence = /[.!?]$/.test(base.trim()) ? base.trim() : `${base.trim()}.`;
+  return `${sentence} Estoy en ${comuna}.`;
 }
 
 /**

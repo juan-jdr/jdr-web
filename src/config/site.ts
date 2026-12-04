@@ -50,9 +50,8 @@ export const site = {
   logo: "/brand/logo.png",
 
   whatsapp: {
-    // TODO: número oficial de WhatsApp (formato internacional sin +, ej. 569XXXXXXXX).
-    // En producción se lee de NEXT_PUBLIC_WHATSAPP_NUMBER; este valor es solo el respaldo.
-    number: "TODO",
+    // Formato internacional sin "+". NEXT_PUBLIC_WHATSAPP_NUMBER, si existe, tiene prioridad.
+    number: "56950408201",
     defaultMessage: "Hola JDR 👋 Quiero cotizar",
   },
 
@@ -71,7 +70,8 @@ export const site = {
     imageAlt: "Cocina vitrocerámica con el vidrio quebrado",
     chips: ["Cambio de vidrio", "Cocina nueva", "Termos"],
     primaryCta: "Cotizar por WhatsApp",
-    secondaryCta: "Cotizar en 30 segundos",
+    // Fase 3: pasará a ser "Cotizar en 30 segundos" y abrirá el cotizador.
+    secondaryCta: "Ver servicios",
   },
 
   services: [
@@ -112,30 +112,66 @@ export const site = {
     { title: "Agendamos en tu comuna", description: "Vamos a tu casa el día que te acomode." },
   ] satisfies Step[],
 
-  // TODO: confirmar con JDR las comunas que realmente cubren (y si alguna tiene recargo).
-  // Lista provisional de Santiago / RM solo para construir y probar el buscador.
+  // Las 52 comunas de la Región Metropolitana.
+  // TODO: confirmar con JDR si alguna queda fuera o tiene recargo.
   comunas: [
-    { name: "Santiago", zone: "centro" },
+    { name: "Alhué", zone: "poniente" },
+    { name: "Buin", zone: "sur" },
+    { name: "Calera de Tango", zone: "sur" },
+    { name: "Cerrillos", zone: "poniente" },
+    { name: "Cerro Navia", zone: "poniente" },
+    { name: "Colina", zone: "norte" },
+    { name: "Conchalí", zone: "norte" },
+    { name: "Curacaví", zone: "poniente" },
+    { name: "El Bosque", zone: "sur" },
+    { name: "El Monte", zone: "poniente" },
     { name: "Estación Central", zone: "poniente" },
+    { name: "Huechuraba", zone: "norte" },
     { name: "Independencia", zone: "norte" },
-    { name: "Recoleta", zone: "norte" },
-    { name: "Ñuñoa", zone: "oriente" },
-    { name: "Providencia", zone: "oriente" },
-    { name: "Las Condes", zone: "oriente" },
-    { name: "La Florida", zone: "sur" },
-    { name: "Puente Alto", zone: "sur" },
-    { name: "Maipú", zone: "poniente" },
-    { name: "San Miguel", zone: "sur" },
+    { name: "Isla de Maipo", zone: "poniente" },
     { name: "La Cisterna", zone: "sur" },
+    { name: "La Florida", zone: "sur" },
+    { name: "La Granja", zone: "sur" },
+    { name: "La Pintana", zone: "sur" },
+    { name: "La Reina", zone: "oriente" },
+    { name: "Lampa", zone: "norte" },
+    { name: "Las Condes", zone: "oriente" },
+    { name: "Lo Barnechea", zone: "oriente" },
+    { name: "Lo Espejo", zone: "sur" },
+    { name: "Lo Prado", zone: "poniente" },
+    { name: "Macul", zone: "oriente" },
+    { name: "Maipú", zone: "poniente" },
+    { name: "María Pinto", zone: "poniente" },
+    { name: "Melipilla", zone: "poniente" },
+    { name: "Ñuñoa", zone: "oriente" },
+    { name: "Padre Hurtado", zone: "poniente" },
+    { name: "Paine", zone: "sur" },
+    { name: "Pedro Aguirre Cerda", zone: "sur" },
+    { name: "Peñaflor", zone: "poniente" },
+    { name: "Peñalolén", zone: "oriente" },
+    { name: "Pirque", zone: "sur" },
+    { name: "Providencia", zone: "oriente" },
+    { name: "Pudahuel", zone: "poniente" },
+    { name: "Puente Alto", zone: "sur" },
+    { name: "Quilicura", zone: "norte" },
+    { name: "Quinta Normal", zone: "poniente" },
+    { name: "Recoleta", zone: "norte" },
+    { name: "Renca", zone: "norte" },
+    { name: "San Bernardo", zone: "sur" },
+    { name: "San Joaquín", zone: "sur" },
+    { name: "San José de Maipo", zone: "sur" },
+    { name: "San Miguel", zone: "sur" },
+    { name: "San Pedro", zone: "poniente" },
+    { name: "San Ramón", zone: "sur" },
+    { name: "Santiago", zone: "centro" },
+    { name: "Talagante", zone: "poniente" },
+    { name: "Tiltil", zone: "norte" },
+    { name: "Vitacura", zone: "oriente" },
   ] satisfies Comuna[],
 
-  // TODO: confirmar marcas con JDR y subir sus logos (SVG/PNG) a /public/brands.
-  brands: [
-    { name: "Vatti", logo: null },
-    { name: "Kubli", logo: null },
-    { name: "FDV", logo: null },
-    { name: "Fensa", logo: null },
-  ] satisfies Brand[],
+  // Vacío a propósito: la sección de marcas no se muestra hasta tener los logos reales
+  // (formato { name: "Vatti", logo: "/brands/vatti.svg" }).
+  brands: [] as Brand[],
 
   whyUs: [
     { title: "A domicilio", description: "Vamos a tu casa, no tienes que mover la cocina." },
