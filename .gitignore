@@ -1,0 +1,16 @@
+# dependencies
+node_modules
+node_modules.nosync
+# next
+.next
+.next.nosync
+out
+# env
+.env
+.env*.local
+# misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+npm-debug.log*
