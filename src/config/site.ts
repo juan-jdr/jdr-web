@@ -43,6 +43,22 @@ export interface FaqItem {
   a: string;
 }
 
+export type QuoteNeedId = "cambio-vidrio" | "falla" | "cocina-nueva" | "termo" | "otro";
+
+export interface QuoteNeed {
+  id: QuoteNeedId;
+  label: string;
+  hint?: string;
+  /** Si es false, el cotizador salta el paso de n.º de platos (no aplica). */
+  asksPlates: boolean;
+}
+
+export interface QuotePlates {
+  /** null = el cliente no sabe */
+  value: 2 | 3 | 4 | null;
+  label: string;
+}
+
 export const site = {
   name: "Multiservicios Técnicos JDR",
   shortName: "JDR",
@@ -70,8 +86,7 @@ export const site = {
     imageAlt: "Cocina vitrocerámica con el vidrio quebrado",
     chips: ["Cambio de vidrio", "Cocina nueva", "Termos"],
     primaryCta: "Cotizar por WhatsApp",
-    // Fase 3: pasará a ser "Cotizar en 30 segundos" y abrirá el cotizador.
-    secondaryCta: "Ver servicios",
+    secondaryCta: "Cotizar en 30 segundos",
   },
 
   services: [
@@ -105,6 +120,28 @@ export const site = {
       waMessage: "Hola JDR 👋 Quiero cotizar un servicio para mi termo.",
     },
   ] satisfies Service[],
+
+  /** Cotizador rápido (fase 3). Todo el texto del flujo vive aquí. */
+  quote: {
+    needs: [
+      { id: "cambio-vidrio", label: "Cambio de vidrio", hint: "Quebrado o rayado", asksPlates: true },
+      { id: "falla", label: "No enciende o falla", hint: "Reparación", asksPlates: true },
+      { id: "cocina-nueva", label: "Cocina nueva", hint: "Con instalación", asksPlates: true },
+      { id: "termo", label: "Termo", hint: "Reparación o instalación", asksPlates: false },
+      { id: "otro", label: "Otro", hint: "Cuéntanos en el chat", asksPlates: false },
+    ] satisfies QuoteNeed[],
+    // TODO: confirmar marcas con JDR. "FDV" según el ROADMAP; ajustar si es otra.
+    brands: ["Fensa", "Vatti", "Kubli", "FDV", "Otra", "No sé"],
+    // Los clientes a veces no saben la marca ni los platos: siempre hay salida "No sé".
+    unknownBrand: "No sé",
+    plates: [
+      { value: 2, label: "2 platos" },
+      { value: 3, label: "3 platos" },
+      { value: 4, label: "4 platos" },
+      { value: null, label: "No sé, les mando foto" },
+    ] satisfies QuotePlates[],
+    photoNote: "No se sube aquí: es más rápido mandarla directo en el chat de WhatsApp.",
+  },
 
   steps: [
     { title: "Mándanos una foto", description: "Por WhatsApp, con la cocina y la marca a la vista." },
