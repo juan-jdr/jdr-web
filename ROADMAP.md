@@ -84,18 +84,18 @@ En desktop: hero a 2 columnas (texto | imagen), servicios en grilla de 4, máxim
 
 ## Fase 2 — Secciones
 Cada una en `src/components/sections/`, leyendo de `site.ts`.
-- [ ] `Header` sticky (logo + botón WhatsApp circular)
-- [ ] `Hero` (imagen con `priority`, sin animación en el título para no afectar LCP)
-- [ ] `Brands` (logos en escala de grises → color al hover; marquee CSS, sin JS si se puede)
-- [ ] `Services` (bento; tarjeta destacada amarilla para "Cambio de vidrio", que es ~70% del negocio)
-- [ ] `HowItWorks` (3 pasos)
-- [ ] `Coverage` (buscador de comunas con resultado sí/no + CTA con comuna pre-cargada)
-- [ ] `Reviews` (solo la UI y el estado vacío; datos en fase 6)
-- [ ] `WhyUs`
-- [ ] `Faq` (shadcn Accordion + JSON-LD `FAQPage`)
-- [ ] `FinalCta`
-- [ ] `Footer`
-- [ ] `StickyWhatsAppBar` (mobile, aparece al salir del hero, se oculta cuando el `FinalCta` está visible)
+- [x] `Header` sticky (logo + botón WhatsApp circular)
+- [x] `Hero` (imagen con `priority`, sin animación en el título para no afectar LCP)
+- [x] `Brands` (logos en escala de grises → color al hover; marquee CSS, sin JS si se puede)
+- [x] `Services` (bento; tarjeta destacada amarilla para "Cambio de vidrio", que es ~70% del negocio)
+- [x] `HowItWorks` (3 pasos)
+- [x] `Coverage` (buscador de comunas con resultado sí/no + CTA con comuna pre-cargada)
+- [x] `Reviews` (solo la UI y el estado vacío; datos en fase 6)
+- [x] `WhyUs`
+- [x] `Faq` (shadcn Accordion + JSON-LD `FAQPage`)
+- [x] `FinalCta`
+- [x] `Footer`
+- [x] `StickyWhatsAppBar` (mobile, aparece al salir del hero, se oculta cuando el `FinalCta` está visible)
 
 ## Fase 3 — Cotizador rápido ("Cotizar en 30 segundos")
 Bottom sheet (shadcn Drawer/Sheet) con 3–4 pasos de un toque cada uno, barra de progreso y botón atrás:
@@ -157,7 +157,7 @@ Se hace cuando arranque el backend (Supabase multi-tenant según lo definido en 
 ---
 
 ## Datos que faltan (pedir a Luis / JDR)
-- [ ] Número de WhatsApp oficial
+- [x] Número de WhatsApp oficial (+56 9 5040 8201)
 - [ ] Servicios definitivos y, si se quiere mostrar, precio "desde" por servicio
 - [ ] Comunas que cubren (y si alguna tiene recargo)
 - [ ] Marcas con las que trabajan + logos en SVG/PNG (Vatti, Kubli, FDV, Fensa, …)
