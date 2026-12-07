@@ -1,3 +1,4 @@
+import { LocalBusinessJsonLd } from "@/components/seo/local-business-jsonld";
 import { QuoteProvider } from "@/components/quote/quote-provider";
 import { Header } from "@/components/sections/header";
 import { Hero } from "@/components/sections/hero";
@@ -29,6 +30,7 @@ export default function Home() {
       </main>
       <Footer />
       <StickyWhatsAppBar />
+      <LocalBusinessJsonLd />
     </QuoteProvider>
   );
 }
