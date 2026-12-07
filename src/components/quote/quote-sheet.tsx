@@ -13,6 +13,7 @@ import { OptionButton } from "@/components/quote/option-button";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { site, type QuoteNeedId } from "@/config/site";
 import { generateRef, submitLead, type LeadData } from "@/lib/leads";
+import { trackLead, trackQuoteStep } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type StepId = "need" | "comuna" | "brand" | "plates" | "summary";
@@ -85,6 +86,11 @@ function QuoteFlow({ onClose }: { onClose: () => void }) {
     headingRef.current?.focus({ preventScroll: true });
   }, [step]);
 
+  // Un evento por paso visto: sirve para ver dónde abandonan.
+  useEffect(() => {
+    trackQuoteStep(step, stepIndex);
+  }, [step, stepIndex]);
+
   const go = (delta: 1 | -1) => {
     setDirection(delta);
     setStepIndex((i) => Math.max(0, Math.min(steps.length - 1, i + delta)));
@@ -109,6 +115,7 @@ function QuoteFlow({ onClose }: { onClose: () => void }) {
   const finish = () => {
     if (!lead) return;
     const { url } = submitLead(lead);
+    trackLead({ need: lead.need, comuna: lead.comuna, ref: lead.ref });
     const w = window.open(url, "_blank");
     if (w) w.opener = null;
     else window.location.href = url; // pop-up bloqueado (p. ej. navegador interno de Instagram)

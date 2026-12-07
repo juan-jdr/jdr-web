@@ -1,5 +1,6 @@
 import type { QuoteNeedId } from "@/config/site";
 import { getWhatsAppNumber } from "@/lib/whatsapp";
+import { getAttribution } from "@/lib/attribution";
 
 export interface LeadData {
   /** Código corto y legible, ej. JDR-7K3P. Será el ID del lead en la fase 7. */
@@ -30,15 +31,6 @@ export function buildLeadMessage(lead: LeadData): string {
   return `Hola JDR 👋 Quiero cotizar: ${parts.join(" · ")}. Les mando una foto. (ref: ${lead.ref})`;
 }
 
-function readAttribution(): Record<string, string> {
-  const out: Record<string, string> = {};
-  const params = new URLSearchParams(window.location.search);
-  params.forEach((value, key) => {
-    if (key.startsWith("utm_") || key === "gclid" || key === "fbclid") out[key] = value;
-  });
-  return out;
-}
-
 export interface SubmitResult {
   url: string;
 }
@@ -52,7 +44,7 @@ export function submitLead(lead: LeadData): SubmitResult {
   try {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ ...lead, attribution: readAttribution(), createdAt: new Date().toISOString() })
+      JSON.stringify({ ...lead, attribution: getAttribution(), createdAt: new Date().toISOString() })
     );
   } catch {
     // Modo privado o almacenamiento lleno: nunca bloquear la conversión.
