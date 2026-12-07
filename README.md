@@ -27,12 +27,15 @@ npm run build    # corre lint + check anti-mayúsculas (prebuild)
 
 `/design` es una guía de estilo que solo existe en desarrollo.
 
-## iCloud
+## Ubicación del proyecto
 
-El repo vive en iCloud Drive. `node_modules` y `.next` son **symlinks** a `node_modules.nosync` y `.next.nosync` para que no se sincronicen. Después de un `npm install` o `shadcn add`, npm puede reemplazar el symlink por una carpeta real. Si pasa:
+El repo vive en `~/dev/jdr-website`, **fuera de iCloud Drive** (desde el 7 dic 2026). Antes estaba en iCloud y `node_modules` se corrompía (carpetas duplicadas tipo `@babel 2`). No lo vuelvas a mover a una carpeta sincronizada. Si algo raro pasa con las dependencias: `rm -rf node_modules .next && npm ci`.
+
+Remote: `https://github.com/juan-jdr/jdr-web.git` (cuenta de GitHub del amigo; Luis es colaborador). El push se hace con el token de la cuenta `hyperagencia`, nunca con `luisaidadigital`:
 
 ```bash
-rm -rf node_modules.nosync && mv node_modules node_modules.nosync && ln -s node_modules.nosync node_modules
+TOKEN=$(gh auth token --user hyperagencia)
+git -c credential.helper= -c "http.extraheader=Authorization: Basic $(printf 'hyperagencia:%s' "$TOKEN" | base64)" push origin main
 ```
 
 ## Estructura

@@ -1,9 +1,7 @@
 # dependencies
 node_modules
-node_modules.nosync
 # next
 .next
-.next.nosync
 out
 # env
 .env

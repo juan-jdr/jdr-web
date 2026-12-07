@@ -43,4 +43,6 @@ Lee `ROADMAP.md` antes de empezar y trabaja fase por fase. Marca los checkboxes 
 - Antes de cerrar una fase: `npm run build` sin errores, sin warnings de tipos, revisión visual a 390 px y 1440 px
 
 ## Ojo
-- El repo está dentro de iCloud Drive. `node_modules` y `.next` no deben sincronizarse: mover el repo fuera de iCloud o renombrar esas carpetas con sufijo `.nosync` + symlink. Preguntar a Luis antes de mover nada.
+- El proyecto vive en `~/dev/jdr-website`, fuera de iCloud. No moverlo a iCloud Drive ni a otra carpeta sincronizada: corrompe `node_modules`.
+- Remote `origin` = `https://github.com/juan-jdr/jdr-web.git`. Push solo con el token de la cuenta `hyperagencia` (ver README). La cuenta `luisaidadigital` no debe participar en este proyecto.
+- Vercel es del dueño del repo (`juan-jdr`). Un push a `main` dispara el deploy: pedir OK a Luis antes de hacer push.
