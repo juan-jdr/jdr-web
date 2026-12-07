@@ -77,6 +77,21 @@ export const site = {
     google: "TODO",
   },
 
+  /** SEO: textos para buscadores y redes. Sentence case, sin inventar datos. */
+  seo: {
+    title: "Cambio de vidrio para vitrocerámica a domicilio en Santiago",
+    description:
+      "Cambiamos el vidrio de tu cocina vitrocerámica, reparamos fallas e instalamos cocinas y termos a domicilio en Santiago y la Región Metropolitana. Cotiza por WhatsApp con una foto.",
+    keywords: [
+      "cambio de vidrio vitrocerámica",
+      "reparación cocina vitrocerámica",
+      "servicio técnico vitrocerámica Santiago",
+      "cambio de vidrio encimera",
+      "reparación de termos",
+    ],
+    ogImageAlt: "Multiservicios Técnicos JDR: cambio de vidrio para vitrocerámica a domicilio",
+  },
+
   hero: {
     eyebrow: "Servicio técnico a domicilio",
     title: "¿Se rompió tu",
@@ -221,6 +236,10 @@ export const site = {
     {
       q: "¿Cómo cotizo?",
       a: "Mándanos una foto por WhatsApp o usa el cotizador de 30 segundos. Te respondemos con el precio.",
+    },
+    {
+      q: "¿Cambian el vidrio de mi cocina Vatti, Fensa, Kubli o FDV?",
+      a: "Sí, trabajamos con esas marcas, entre otras. Mándanos una foto de la cocina por WhatsApp y te confirmamos el vidrio y el precio.",
     },
     {
       q: "¿Llegan a mi comuna?",
