@@ -116,18 +116,18 @@ Todos los CTA de WhatsApp de la página usan un helper común `buildWhatsAppUrl(
 
 ## Fase 4 — Tracking y SEO
 **Tracking**
-- [ ] Capturar `utm_*`, `gclid`, `fbclid` al aterrizar y guardarlos (primera visita + última)
-- [ ] GA4 (`@next/third-parties` o script con `next/script` `afterInteractive`)
+- [x] Capturar `utm_*`, `gclid`, `fbclid` al aterrizar y guardarlos (primera visita + última)
+- [x] GA4 (`@next/third-parties` o script con `next/script` `afterInteractive`)
 - [ ] Meta Pixel (cargar después de la interacción o `lazyOnload` para no afectar el rendimiento)
-- [ ] Evento `whatsapp_click` en cada CTA con parámetro `location` (hero, service_card, sticky_bar, cotizador, final_cta…) y `service`. En Pixel: `Contact`; al terminar el cotizador: `Lead`
-- [ ] Evento `quote_step` por paso del cotizador (para ver dónde abandonan)
+- [x] Evento `whatsapp_click` en cada CTA con parámetro `location` (hero, service_card, sticky_bar, cotizador, final_cta…) y `service`. En Pixel: `Contact`; al terminar el cotizador: `Lead`
+- [x] Evento `quote_step` por paso del cotizador (para ver dónde abandonan)
 
 **SEO**
-- [ ] `metadata` completa, Open Graph e imagen OG (1200×630) con marca
-- [ ] JSON-LD `LocalBusiness` (nombre, teléfono, área de servicio = comunas, horario, `sameAs` IG/TikTok)
-- [ ] `sitemap.ts`, `robots.ts`, `manifest`, favicon desde el logo
-- [ ] Redirecciones 301 en `next.config` desde las URLs del Shopify (`/collections/*`, `/products/*`, `/pages/*`, `/blogs/*`) hacia `/` o hacia el ancla de la sección correspondiente. Pedir a Luis el listado de URLs indexadas o de destino de Google Ads
-- [ ] `/privacidad`: página simple de política de privacidad (necesaria para los anuncios y para cuando se guarden leads)
+- [x] `metadata` completa, Open Graph e imagen OG (1200×630) con marca
+- [x] JSON-LD `LocalBusiness` (nombre, teléfono, área de servicio = comunas, horario, `sameAs` IG/TikTok)
+- [x] `sitemap.ts`, `robots.ts`, `manifest`, favicon desde el logo
+- [x] Redirecciones 301 en `next.config` desde las URLs del Shopify (`/collections/*`, `/products/*`, `/pages/*`, `/blogs/*`) hacia `/` o hacia el ancla de la sección correspondiente. Pedir a Luis el listado de URLs indexadas o de destino de Google Ads
+- [x] `/privacidad`: página simple de política de privacidad (necesaria para los anuncios y para cuando se guarden leads)
 
 ## Fase 5 — QA y salida
 - [ ] Lighthouse mobile ≥ 95 en Performance, Accessibility, Best Practices y SEO
